@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özür Dilerim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .background-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-60px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 60px 50px;
+            border-radius: 30px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #d63447;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 22px;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .message {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            animation: fadeIn 2.5s ease-in;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+
+        .emoji-line {
+            text-align: center;
+            font-size: 30px;
+            margin: 30px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .promise-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe9e9 100%);
+            border-left: 5px solid #d63447;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 15px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        .promise-box h3 {
+            color: #d63447;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .promise-box p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-size: 24px;
+            color: #d63447;
+            font-style: italic;
+            animation: fadeIn 3.5s ease-in;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            color: #888;
+            animation: fadeIn 4s ease-in;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 30px;
+            }
+            
+            .title {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .message {
+                font-size: 17px;
+            }
+        }
+
+        .pulse-heart {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="title">Özür Dilerim 💔</h1>
+        <p class="subtitle">Seni üzdüğüm için gerçekten çok pişmanım...</p>
+        
+        <div class="message">
+            <p>Canım,</p>
+            <br>
+            <p>Dün gece konuşurken seni kırmak hiç aklımdan geçmezdi. <span class="highlight">"18 yaşındasın abla"</span> dediğimde senin nasıl hissedeceğini düşünemedim. Sadece şaka yapıyordum ama şimdi anlıyorum ki bu hiç komik değildi. ve de sen bana uyumsuzuz dediğinde ben çok kırılmıştım ama uzatmamak için bi şey dememiştim.. şaka yaptım desen de ben üzülmüştüm</p>
+            <br>
+            <p>Sen benim için çok değerlisin ve seninle konuşurken dikkatli olmam gerektiğini biliyorum. Ama bazen ahmakça davranabiliyorum. "Yok bi şey olmadı" dediğinde bile seni üzdüğümü anlayabiliyordum mesajlarından.</p>
+        </div>
+
+        
+
+        <div class="promise-box">
+            <h3>Sana Söz Veriyorum:</h3>
+            <p>Bundan sonra daha dikkatli olacağım. Seni inciten şeyler söylemeyeceğim, şaka bile olsa. Sen benim için çok özelsin ve seni üzmek istemem. Lütfen beni affet.</p>
+        </div>
+
+        <div class="message">
+            <p>Konuşmalarımızda attığın o uzun mesajları, emoji yağmurlarını, bana olan sevgini görünce çok mutlu oluyorum. Ama dün gece sessizliğini hissettim ve kalbim sıkıştı.</p>
+            <br>
+            <p>Sen "uyucam" deyip gittiğinde, gerçekten uyumak için mi yoksa benden kaçmak için mi gittin diye düşündüm. Ve bu beni çok üzdü. Çünkü seninle konuşmak benim için çok değerli.</p>
+            <br>
+            <p><span class="highlight">Sen benim için ne bir abla, ne de büyük birisin. Sen benim çok sevdiğim, çok önem verdiğim, her anını düşündüğüm kız arkadaşımsın.</span> 
+        </div>
+
+        <div class="emoji-line">
+            💕 💕 💕 💕 💕 💕 💕
+        </div>
+
+        <div class="message">
+            <p>Umarım beni affedersin. Bu web sayfasını sana olan özrümü ve pişmanlığımı göstermek için yaptım. Seni üzdüğüm için gerçekten çok üzgünüm. 💔</p>
+            <br>
+        </div>
+
+        <div class="signature">
+            Seni çok seven ve çok özür dileyen ben 💕
+        </div>
+
+      
+        
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('hearts');
+        const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+        
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
